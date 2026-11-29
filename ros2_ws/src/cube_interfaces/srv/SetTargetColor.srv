@@ -1,0 +1,7 @@
+# 请求：在控制台输入要识别的颜色
+string color        # red / green / blue / all（也支持 r/g/b、红/绿/蓝 等别名）
+---
+bool success        # 是否设置成功
+string message      # 结果说明
+uint32 visible_count    # 当前画面中该颜色方块的数量（all 表示总数）
+string[] available_colors   # 支持的颜色列表

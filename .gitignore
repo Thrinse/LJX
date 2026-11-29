@@ -1,0 +1,12 @@
+build/
+install/
+log/
+.ros_log/
+.work/
+__pycache__/
+*.pyc
+.pytest_cache/
+.gh_token
+.git-askpass
+.tools/
+.gh_config/
