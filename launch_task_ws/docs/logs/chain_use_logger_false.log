@@ -1,0 +1,35 @@
+[INFO] [launch]: All log files can be found below /home/thrinse/公共/感知组作业/launch_task_ws/.ros_log/2026-11-30-09-12-01-691414-thrinse-VMware-Virtual-Platform-21
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [talker-1]: process started with pid [27]
+[INFO] [listener-2]: process started with pid [28]
+[listener-2] [INFO] [1796001121.825246356] [listener]: listener started: waiting for messages on 'chatter' (will be stopped by launch)
+[talker-1] [INFO] [1796001121.826325180] [talker]: talker started: publishing 10 messages to 'chatter' at 1 Hz, then exiting
+[talker-1] [INFO] [1796001122.826489997] [talker]: Publishing: 'hello 1'
+[listener-2] [INFO] [1796001122.827174719] [listener]: I heard: 'hello 1'
+[talker-1] [INFO] [1796001123.826988290] [talker]: Publishing: 'hello 2'
+[listener-2] [INFO] [1796001123.827394707] [listener]: I heard: 'hello 2'
+[talker-1] [INFO] [1796001124.826765207] [talker]: Publishing: 'hello 3'
+[listener-2] [INFO] [1796001124.827335942] [listener]: I heard: 'hello 3'
+[talker-1] [INFO] [1796001125.826626272] [talker]: Publishing: 'hello 4'
+[listener-2] [INFO] [1796001125.827046622] [listener]: I heard: 'hello 4'
+[talker-1] [INFO] [1796001126.826438928] [talker]: Publishing: 'hello 5'
+[listener-2] [INFO] [1796001126.827064743] [listener]: I heard: 'hello 5'
+[talker-1] [INFO] [1796001127.826604078] [talker]: Publishing: 'hello 6'
+[listener-2] [INFO] [1796001127.826901519] [listener]: I heard: 'hello 6'
+[talker-1] [INFO] [1796001128.826796586] [talker]: Publishing: 'hello 7'
+[listener-2] [INFO] [1796001128.828090363] [listener]: I heard: 'hello 7'
+[talker-1] [INFO] [1796001129.826922465] [talker]: Publishing: 'hello 8'
+[listener-2] [INFO] [1796001129.827182113] [listener]: I heard: 'hello 8'
+[talker-1] [INFO] [1796001130.826843853] [talker]: Publishing: 'hello 9'
+[listener-2] [INFO] [1796001130.827209694] [listener]: I heard: 'hello 9'
+[talker-1] [INFO] [1796001131.826599816] [talker]: Publishing: 'hello 10'
+[talker-1] [INFO] [1796001131.826849783] [talker]: published 10 messages, shutting down (exit code 0)
+[listener-2] [INFO] [1796001131.827103412] [listener]: I heard: 'hello 10'
+[INFO] [talker-1]: process has finished cleanly [pid 27]
+[INFO] [launch.user]: [chain] talker 已退出（发满 10 条消息，exit code 0）
+[INFO] [launch.user]: [chain] 触发 ShutdownProcess(listener)，关闭 listener ...
+[INFO] [listener-2]: sending signal 'SIGINT' to process[listener-2]
+[listener-2] [INFO] [1796001131.943621176] [rclcpp]: signal_handler(signum=2)
+[INFO] [listener-2]: process has finished cleanly [pid 28]
+[INFO] [launch.user]: [chain] listener 已退出
+[INFO] [launch.user]: [chain] use_logger=false：跳过 monitor，直接关闭整个 launch

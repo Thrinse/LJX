@@ -1,0 +1,53 @@
+[INFO] [launch]: All log files can be found below /home/thrinse/公共/感知组作业/launch_task_ws/.ros_log/2026-11-30-09-12-16-911961-thrinse-VMware-Virtual-Platform-54
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [talker-1]: process started with pid [59]
+[INFO] [listener-2]: process started with pid [60]
+[talker-1] [INFO] [1796001137.055841707] [demo.talker]: talker started: publishing 10 messages to 'chatter' at 1 Hz, then exiting
+[listener-2] [INFO] [1796001137.062638226] [demo.listener]: listener started: waiting for messages on 'chatter' (will be stopped by launch)
+[talker-1] [INFO] [1796001138.056279100] [demo.talker]: Publishing: 'hello 1'
+[listener-2] [INFO] [1796001138.058127725] [demo.listener]: I heard: 'hello 1'
+[talker-1] [INFO] [1796001139.056003853] [demo.talker]: Publishing: 'hello 2'
+[listener-2] [INFO] [1796001139.056842423] [demo.listener]: I heard: 'hello 2'
+[talker-1] [INFO] [1796001140.056182735] [demo.talker]: Publishing: 'hello 3'
+[listener-2] [INFO] [1796001140.056958914] [demo.listener]: I heard: 'hello 3'
+[talker-1] [INFO] [1796001141.056125133] [demo.talker]: Publishing: 'hello 4'
+[listener-2] [INFO] [1796001141.059385898] [demo.listener]: I heard: 'hello 4'
+
+===== ros2 node list（t≈5 s）=====
+/demo/listener
+/demo/talker
+===== 两个节点都在 /demo 命名空间，等待事件链自动结束 =====
+
+[talker-1] [INFO] [1796001142.056114732] [demo.talker]: Publishing: 'hello 5'
+[listener-2] [INFO] [1796001142.056521534] [demo.listener]: I heard: 'hello 5'
+[talker-1] [INFO] [1796001143.056001919] [demo.talker]: Publishing: 'hello 6'
+[listener-2] [INFO] [1796001143.056258487] [demo.listener]: I heard: 'hello 6'
+[talker-1] [INFO] [1796001144.056026630] [demo.talker]: Publishing: 'hello 7'
+[listener-2] [INFO] [1796001144.057882503] [demo.listener]: I heard: 'hello 7'
+[talker-1] [INFO] [1796001145.056022024] [demo.talker]: Publishing: 'hello 8'
+[listener-2] [INFO] [1796001145.056781271] [demo.listener]: I heard: 'hello 8'
+[talker-1] [INFO] [1796001146.056026793] [demo.talker]: Publishing: 'hello 9'
+[listener-2] [INFO] [1796001146.056349599] [demo.listener]: I heard: 'hello 9'
+[talker-1] [INFO] [1796001147.056343179] [demo.talker]: Publishing: 'hello 10'
+[talker-1] [INFO] [1796001147.056463646] [demo.talker]: published 10 messages, shutting down (exit code 0)
+[listener-2] [INFO] [1796001147.056633482] [demo.listener]: I heard: 'hello 10'
+[INFO] [talker-1]: process has finished cleanly [pid 59]
+[INFO] [launch.user]: [chain] talker 已退出（发满 10 条消息，exit code 0）
+[INFO] [launch.user]: [chain] 触发 ShutdownProcess(listener)，关闭 listener ...
+[INFO] [listener-2]: sending signal 'SIGINT' to process[listener-2]
+[listener-2] [INFO] [1796001147.172898825] [rclcpp]: signal_handler(signum=2)
+[INFO] [listener-2]: process has finished cleanly [pid 60]
+[INFO] [launch.user]: [chain] listener 已退出
+[INFO] [launch.user]: [chain] 准备延时 3.0 s 启动 monitor ...
+[INFO] [launch.user]: [chain] 延时结束，启动 monitor（monitor_delay=3.0 s）
+[INFO] [monitor-3]: process started with pid [99]
+[monitor-3] [INFO] [1796001150.352651339] [demo.monitor]: ============================================================
+[monitor-3] [INFO] [1796001150.352765605] [demo.monitor]: [monitor] started, pid=99
+[monitor-3] [INFO] [1796001150.352777124] [demo.monitor]: [monitor] subscribing to '/demo/chatter'
+[monitor-3] [INFO] [1796001150.352781621] [demo.monitor]: [monitor] appending messages to '/home/thrinse/公共/感知组作业/launch_task_ws/monitor_log.txt'
+[monitor-3] [INFO] [1796001150.352788192] [demo.monitor]: ============================================================
+[INFO] [launch.user]: [chain] monitor 已运行 6.0 s，发送 SIGINT 关闭它 ...
+[INFO] [monitor-3]: sending signal 'SIGINT' to process[monitor-3]
+[monitor-3] [INFO] [1796001156.353072216] [demo.monitor]: [monitor] shutting down gracefully
+[INFO] [monitor-3]: process has finished cleanly [pid 99]
+[INFO] [launch.user]: [chain] monitor 已退出，触发 EmitEvent(Shutdown())

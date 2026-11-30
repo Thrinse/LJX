@@ -1,0 +1,100 @@
+Starting >>> demo_monitor
+Starting >>> demo_nodes_cpp
+--- output: demo_monitor
+-- The C compiler identification is GNU 15.2.0
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.8.8 (/opt/ros/lyrical/share/ament_cmake/cmake)
+-- Found rclcpp: 32.0.3 (/opt/ros/lyrical/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 5.2.1 (/opt/ros/lyrical/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 5.2.1 (/opt/ros/lyrical/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 7.10.2 (/opt/ros/lyrical/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 9.4.10 (/opt/ros/lyrical/share/rmw_fastrtps_cpp/cmake)
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found std_msgs: 5.9.3 (/opt/ros/lyrical/share/std_msgs/cmake)
+-- Configuring done (1.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/thrinse/公共/感知组作业/launch_task_ws/build/demo_monitor
+[ 50%] Building CXX object CMakeFiles/monitor.dir/src/monitor.cpp.o
+[100%] Linking CXX executable monitor
+[100%] Built target monitor
+-- Install configuration: ""
+-- Set non-toolchain portion of runtime path of "/home/thrinse/公共/感知组作业/launch_task_ws/install/demo_monitor/lib/demo_monitor/monitor" to ""
+---
+Finished <<< demo_monitor [16.7s]
+--- output: demo_nodes_cpp
+-- The C compiler identification is GNU 15.2.0
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.8.8 (/opt/ros/lyrical/share/ament_cmake/cmake)
+-- Found rclcpp: 32.0.3 (/opt/ros/lyrical/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 5.2.1 (/opt/ros/lyrical/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 5.2.1 (/opt/ros/lyrical/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 7.10.2 (/opt/ros/lyrical/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 9.4.10 (/opt/ros/lyrical/share/rmw_fastrtps_cpp/cmake)
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found std_msgs: 5.9.3 (/opt/ros/lyrical/share/std_msgs/cmake)
+-- Configuring done (1.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/thrinse/公共/感知组作业/launch_task_ws/build/demo_nodes_cpp
+[ 25%] Building CXX object CMakeFiles/listener.dir/src/listener.cpp.o
+[ 50%] Building CXX object CMakeFiles/talker.dir/src/talker.cpp.o
+[ 75%] Linking CXX executable talker
+[ 75%] Built target talker
+[100%] Linking CXX executable listener
+[100%] Built target listener
+-- Install configuration: ""
+-- Set non-toolchain portion of runtime path of "/home/thrinse/公共/感知组作业/launch_task_ws/install/demo_nodes_cpp/lib/demo_nodes_cpp/talker" to ""
+-- Set non-toolchain portion of runtime path of "/home/thrinse/公共/感知组作业/launch_task_ws/install/demo_nodes_cpp/lib/demo_nodes_cpp/listener" to ""
+---
+Finished <<< demo_nodes_cpp [17.6s]
+Starting >>> demo_bringup
+--- output: demo_bringup
+-- The C compiler identification is GNU 15.2.0
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.8.8 (/opt/ros/lyrical/share/ament_cmake/cmake)
+-- Configuring done (1.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/thrinse/公共/感知组作业/launch_task_ws/build/demo_bringup
+-- Install configuration: ""
+---
+Finished <<< demo_bringup [1.32s]
+
+Summary: 3 packages finished [19.1s]
+
+构建完成。接下来：
+  source /home/thrinse/公共/感知组作业/launch_task_ws/install/setup.bash
+  ./run.sh basic      # 基础 launch
+  ./run.sh chain      # 事件链（自动结束）

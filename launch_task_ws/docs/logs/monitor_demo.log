@@ -1,0 +1,37 @@
+[INFO] [launch]: All log files can be found below /home/thrinse/公共/感知组作业/launch_task_ws/.ros_log/2026-11-30-09-12-56-670306-thrinse-VMware-Virtual-Platform-21
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [talker-1]: process started with pid [27]
+[INFO] [monitor-2]: process started with pid [28]
+[monitor-2] [INFO] [1796001176.786169174] [monitor]: ============================================================
+[monitor-2] [INFO] [1796001176.786440329] [monitor]: [monitor] started, pid=28
+[monitor-2] [INFO] [1796001176.786503170] [monitor]: [monitor] subscribing to '/chatter'
+[monitor-2] [INFO] [1796001176.786516731] [monitor]: [monitor] appending messages to '/home/thrinse/公共/感知组作业/launch_task_ws/monitor_log.txt'
+[monitor-2] [INFO] [1796001176.787291334] [monitor]: ============================================================
+[talker-1] [INFO] [1796001176.788536237] [talker]: talker started: publishing 10 messages to 'chatter' at 1 Hz, then exiting
+[talker-1] [INFO] [1796001177.788973040] [talker]: Publishing: 'hello 1'
+[monitor-2] [INFO] [1796001177.789407679] [monitor]: recorded: 'hello 1'
+[talker-1] [INFO] [1796001178.788963525] [talker]: Publishing: 'hello 2'
+[monitor-2] [INFO] [1796001178.789267843] [monitor]: recorded: 'hello 2'
+[talker-1] [INFO] [1796001179.789907460] [talker]: Publishing: 'hello 3'
+[monitor-2] [INFO] [1796001179.791244727] [monitor]: recorded: 'hello 3'
+[talker-1] [INFO] [1796001180.788663447] [talker]: Publishing: 'hello 4'
+[monitor-2] [INFO] [1796001180.789457831] [monitor]: recorded: 'hello 4'
+[talker-1] [INFO] [1796001181.788958493] [talker]: Publishing: 'hello 5'
+[monitor-2] [INFO] [1796001181.789936398] [monitor]: recorded: 'hello 5'
+[talker-1] [INFO] [1796001182.789081564] [talker]: Publishing: 'hello 6'
+[monitor-2] [INFO] [1796001182.789326186] [monitor]: recorded: 'hello 6'
+[talker-1] [INFO] [1796001183.788654962] [talker]: Publishing: 'hello 7'
+[monitor-2] [INFO] [1796001183.788972742] [monitor]: recorded: 'hello 7'
+[talker-1] [INFO] [1796001184.788704464] [talker]: Publishing: 'hello 8'
+[monitor-2] [INFO] [1796001184.789274599] [monitor]: recorded: 'hello 8'
+[talker-1] [INFO] [1796001185.789010251] [talker]: Publishing: 'hello 9'
+[monitor-2] [INFO] [1796001185.789297151] [monitor]: recorded: 'hello 9'
+[talker-1] [INFO] [1796001186.789076680] [talker]: Publishing: 'hello 10'
+[talker-1] [INFO] [1796001186.789318438] [talker]: published 10 messages, shutting down (exit code 0)
+[monitor-2] [INFO] [1796001186.790498434] [monitor]: recorded: 'hello 10'
+[INFO] [talker-1]: process has finished cleanly [pid 27]
+[INFO] [launch.user]: [monitor-demo] talker 已退出，1 秒后关闭 monitor ...
+[INFO] [monitor-2]: sending signal 'SIGINT' to process[monitor-2]
+[monitor-2] [INFO] [1796001187.987988728] [monitor]: [monitor] shutting down gracefully
+[INFO] [monitor-2]: process has finished cleanly [pid 28]
+[INFO] [launch.user]: [monitor-demo] monitor 已退出，结束 launch

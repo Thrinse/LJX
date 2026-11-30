@@ -1,0 +1,142 @@
+                ROS2 Humble Launch 事件联动任务书
+
+     一、任务背景
+   在真实机器人系统中，节点之间往往不是“各起各的”，而是存在依赖与联动关
+系：某个节点退出后要回收资源、启动备用节点、或者让整个系统优雅停机。ROS2 的
+launch 系统提供了事件机制（Event Handler），可以在节点启动 / 退出时触发其他动
+作。
+   本任务通过 3 个功能包，让你掌握 ROS2 Python launch 文件的编写方法，重点理
+解 OnProcessExit、OnProcessStart、EmitEvent、Shutdown 等事件与动作的用法。
+
+
+     二、功能包划分（共 3 个包）
+   工作空间建议为 ~/launch_task_ws/src，三个包放在同一工作空间下：
+
+                                 表 1 功能包划分
+           功能包                构建类型                      职责
+                                                       包含两个节点：talker（发
+                                                     布字符串消息，发满 10 条后
+      demo_nodes_cpp          ament_cmake（rclcpp）
+                                                     自动退出）、listener（订阅并
+                                                     打印消息）
+                                                        包含一个节点：monitor，
+                                                     监听指定 topic，启动时和收到
+                                                     关闭信号时各打印一条醒目日
+       demo_monitor           ament_cmake（rclcpp）
+                                                     志（用于验证“被触发启动 / 关
+                                                     闭”）；同时把收到的消息追
+                                                     加写入一个文本文件
+                                                         不放任何节点代码，只存
+                              ament_cmake（纯 launch   放 launch/ 目录下的全部 launch
+       demo_bringup
+                         包）                          文件，package.xml 中
+                                                     exec_depend 前两个包
+   节点功能要求：
+      1.   talker
+            向 topic（默认 chatter）以 1 Hz 发布 "hello <计数>" 字符串；
+           发 布 满      10 条 后 自 己 退 出 进 程 （ 提 示 ： 计 数 到 后 调 用
+     rclcpp::shutdown()，注意让 main 正常返回，退出码为 0）。
+
+      2.   listener
+            订阅同一 topic，收到消息后 RCLCPP_INFO 打印；
+            进程本身不会主动退出，需要靠 launch 事件被关闭。
+
+
+                                        1
+       3.    monitor
+             启 动 时 打 印 一 条 醒 目 的 启 动 日 志 （ 如 "[monitor] started,
+      pid=..."）；
+
+            订 阅 指 定    topic ， 把 收 到 的 每 条 消 息 追 加 写 入 文 件 （ 如
+      monitor_log.txt）；
+
+             捕获 SIGINT，在被关闭时打印一条关闭日志（如 "[monitor] shutting
+      down gracefully"）。
+
+
+     三、任务要求
+     （一）基础任务（必做）
+       1.    基础 launch 文件：在 demo_bringup/launch/ 下编写 basic.launch.py
+             同时启动 talker 和 listener；
+             通过 DeclareLaunchArgument 提供 参数：topic 名（默 认 chatter ）、
+      talker 节点名（默认 talker）；
+             在 Node action 中用 LaunchConfiguration 读取参数，并用 remappings
+      重映射 topic。
+       2.    事件链 launch 文件：编写 chain.launch.py，实现如下联动逻辑（核心
+     任务）：
+             启动 talker 和 listener；
+             用 RegisterEventHandler + OnProcessExit 监听 talker 退出事件，触
+      发：
+                  打印一条日志（LogInfo），说明 talker 已退出；
+                  关闭 listener 进程；
+             用 OnProcessExit 监听 listener 退出事件，触发：启动 monitor 节点；
+             用 OnProcessExit 监 听 monitor 退 出 事 件 （ 或 在 其 启 动 后 延 时 关 闭
+      它 ） ， 最 终 触 发 EmitEvent(event=Shutdown()) ， 让 整 个 launch 无 需 手 动
+      Ctrl+C 即可优雅结束。
+  最终效果：执行 ros2 launch demo_bringup chain.launch.py 后，终端应依次看
+到：
+
+
+
+
+                                      2
+ talker / listener 正常工作（10 条消息）
+ → talker 自动退出 → 打印日志，listener 被关闭
+ → monitor 启动，打印启动日志
+ → monitor 关闭，打印关闭日志
+ → 整个 launch 自动退出
+
+（二）进阶任务（选做）
+   3.     用 TimerAction 让 monitor 在 listener 退出后延时 3 秒再启动，观察延
+时效果。
+   4.     用 GroupAction 把 talker 和 listener 放 进 命 名 空 间 demo 中 ， 并 用
+ros2 node list 验证命名空间生效。
+
+   5.     增加布尔 launch 参数 use_logger（默认 true），用 IfCondition 控制事
+件链中是否启动 monitor；分别用 use_logger:=true 和 use_logger:=false 运行
+并对比现象。
+
+
+（三）挑战任务（加分项）
+   6.     把 basic.launch.py 用 IncludeLaunchDescription 作为子 launch 复用
+进另一个总 launch 文件，体会 launch 文件的组合式设计。
+   7.     调研并用一段话说明：launch 的事件机制与 ros2 lifecycle（生命周期
+节点）在“管理节点状态”上有何异同。
+
+
+ 四、验收方式
+   1.     在工作空间下 colcon build 三个包全部编译通过、无警告（或能解释警
+告原因）。
+   2.     依次演示：
+         ros2 launch demo_bringup basic.launch.py
+         ros2 launch demo_bringup chain.launch.py （进阶任务自行演示对应
+  参数）
+         把最终的终端运行结果截图放入自己的仓库
+   3.     chain.launch.py 全 流 程 自 动 跑 完 并 自 动 退 出 ， 中 途 不 允 许 手 动
+
+Ctrl+C。
+   4.     展示 monitor_log.txt 内容，证明 monitor 确实收到了消息。
+
+
+
+
+                                    3
+五、提交内容
+      三个功能包源码（demo_nodes_cpp、demo_monitor、demo_bringup）；
+      代码演示的照片截屏和执行效果；
+      还有编译成功的页面。
+
+
+六、参考资料
+      ROS2          Humble          Launch          官        方         教        程       ：
+https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Launch-Main.html
+      Launch           事          件            处        理          示           例        ：
+https://docs.ros.org/en/humble/Tutorials/Intermediate/Launch/Using-Event-Handlers.html
+      launch 与 launch_ros API 文档：https://docs.ros.org/en/humble/p/launch/
+      rclcpp 官方文档：https://docs.ros.org/en/humble/p/rclcpp/
+
+
+
+
+                                            4
+
