@@ -1,0 +1,3 @@
+[INFO] [1796615566.598581016] [turtle_tf_broadcaster]: 订阅 /turtle1/pose，发布动态边 world -> turtle1
+[ros2run]: Received signal:  Terminated
+[INFO] [1796615592.793288524] [rclcpp]: signal_handler(signum=15)

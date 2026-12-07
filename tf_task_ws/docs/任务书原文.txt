@@ -1,0 +1,45 @@
+TF 树作业（任务书原文，由 TF树作业.docx 提取）
+
+TF 树作业
+1 静态
+写一个静态广播节点，雷达装在相对中心前 0.35 m、高 0.18 m、向下倾斜 10°的位置，发一条 base_link -> laser 的边。
+q.setRPY(0, 0.1745, 0);   // 10° 转成弧度
+
+应该看到：tf2_echo base_link laser 的 translation 是 0.35 0.00 0.18，rotation 约 0.00 0.09 0.00 1.00。
+（旋转是弧度制）
+2 动态
+运行 turtlesim_node 和 turtle_teleop_key，写一个动态广播节点订阅 /turtle1/pose，把小乌龟的位姿实时发布成一条 world -> turtle1 的动态边。
+应该看到：键盘操控小乌龟移动， world -> turtle1 的 translation 跟着小乌龟位置变化，rotation跟着小乌龟的朝向变化；RViz 里乌龟的坐标系跟着运动。
+3 监听器
+写一个监听节点，每 1 s 打印一次从base_link 到 laser 的平移和旋转（先启动第 1 题的节点）；
+分清那个是 source,那个是 target
+
+
+
+
+附
+1. 启动小乌龟
+ros2 run turtlesim turtlesim_node        # 窗口
+ros2 run turtlesim turtle_teleop_key     # 另一个终端，方向键控制
+2. 位姿话题 /turtle1/pose 的字段
+#include <turtlesim/msg/pose.hpp>
+// turtlesim::msg::Pose
+//   float32 x, y, theta          // theta 是小乌龟的朝向角，弧度制
+//   float32 linear_velocity, angular_velocity
+3. 建包时带上 turtlesim
+ros2 pkg create --build-type ament_cmake \
+  --dependencies rclcpp tf2 tf2_ros geometry_msgs turtlesim
+package.xml 里同时要有 <depend>turtlesim</depend> CMakeLists 的 ament_target_dependencies 里也要加 turtlesim。
+4. 订阅的三段代码
+// 加入成员
+rclcpp::Subscription<turtlesim::msg::Pose>::SharedPtr pose_sub_;
+ 
+// 构造函数订阅小乌龟位姿话题并绑定回调
+pose_sub_ = this->create_subscription<turtlesim::msg::Pose>(
+  "/turtle1/pose", 10,
+  std::bind(&TfPublisher::on_pose, this, std::placeholders::_1));
+ 
+// 回调函数传入小乌龟位姿
+void on_pose(const turtlesim::msg::Pose::SharedPtr msg) {
+}
+

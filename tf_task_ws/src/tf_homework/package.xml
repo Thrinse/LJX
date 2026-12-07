@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>tf_homework</name>
+  <version>0.1.0</version>
+  <description>ROS 2 TF2 作业：静态广播（base_link -> laser）、动态广播（world -> turtle1）、监听器（1 Hz 打印 base_link -> laser）</description>
+  <maintainer email="thrinse@example.com">thrinse</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>tf2</depend>
+  <depend>tf2_ros</depend>
+  <depend>geometry_msgs</depend>
+  <depend>turtlesim</depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <!-- Lyrical 起 turtlesim 的位姿消息拆到了独立包 turtlesim_msgs；
+       Humble 里消息仍在 turtlesim 包内，所以这里用可选的 exec_depend。 -->
+  <exec_depend>turtlesim_msgs</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

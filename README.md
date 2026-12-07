@@ -10,6 +10,7 @@
 > | --- | --- | --- |
 > | 彩色方块识别（话题 / 服务 / Foxglove） | 本页 | `ros2_ws/` |
 > | **ROS 2 Launch 事件联动** | [`launch_task_ws/README.md`](launch_task_ws/README.md) | 3 个功能包 + OnProcessExit 事件链 |
+> | **ROS 2 TF 树（静态 / 动态广播 + 监听器）** | [`tf_task_ws/README.md`](tf_task_ws/README.md) | 1 个功能包 + 3 个节点 + 一键验收 |
 
 ---
 

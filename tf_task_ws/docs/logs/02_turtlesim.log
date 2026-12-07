@@ -1,0 +1,4 @@
+[INFO] [1796615567.067208769] [turtlesim]: Starting turtlesim with node name /turtlesim
+[INFO] [1796615567.077723081] [turtlesim]: Spawning turtle [turtle1] at x=[5.544445], y=[5.544445], theta=[0.000000]
+[ros2run]: Received signal:  Terminated
+[INFO] [1796615592.795582703] [rclcpp]: signal_handler(signum=15)

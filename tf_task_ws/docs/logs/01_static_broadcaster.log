@@ -1,0 +1,4 @@
+[INFO] [1796615549.065409545] [static_tf_broadcaster]: 发布静态边 base_link -> laser : translation=(0.350, 0.000, 0.180)  rpy=(0.0°, 10.0°, 0.0°) rad=(0.0000, 0.1745, 0.0000)
+[INFO] [1796615549.065545225] [static_tf_broadcaster]: 四元数 (x=0.0000, y=0.0872, z=0.0000, w=0.9962)，已锁存到 /tf_static，等待 tf2_echo 查询
+[ros2run]: Received signal:  Terminated
+[INFO] [1796615592.791821768] [rclcpp]: signal_handler(signum=15)

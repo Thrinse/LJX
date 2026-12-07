@@ -1,0 +1,11 @@
+[INFO] [launch]: All log files can be found below /home/thrinse/公共/感知组作业/tf_task_ws/.ros_log/2026-12-07-11-51-35-718804-thrinse-VMware-Virtual-Platform-27
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [turtlesim_node-1]: process started with pid [35]
+[INFO] [turtle_tf_broadcaster-2]: process started with pid [36]
+[turtle_tf_broadcaster-2] [INFO] [1796615495.894965275] [turtle_tf_broadcaster]: 订阅 /turtle1/pose，发布动态边 world -> turtle1
+[turtlesim_node-1] [INFO] [1796615496.109018391] [turtlesim]: Starting turtlesim with node name /turtlesim
+[turtlesim_node-1] [INFO] [1796615496.118890205] [turtlesim]: Spawning turtle [turtle1] at x=[5.544445], y=[5.544445], theta=[0.000000]
+[turtlesim_node-1] [INFO] [1796615507.189070686] [rclcpp]: signal_handler(signum=2)
+[turtle_tf_broadcaster-2] [INFO] [1796615507.189307776] [rclcpp]: signal_handler(signum=2)
+[INFO] [turtle_tf_broadcaster-2]: process has finished cleanly [pid 36]
+[INFO] [turtlesim_node-1]: process has finished cleanly [pid 35]

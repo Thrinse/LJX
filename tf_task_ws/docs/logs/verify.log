@@ -1,0 +1,144 @@
+==============================================================
+ 第 1 题：静态广播 base_link -> laser
+==============================================================
+[INFO] [1796615549.065409545] [static_tf_broadcaster]: 发布静态边 base_link -> laser : translation=(0.350, 0.000, 0.180)  rpy=(0.0°, 10.0°, 0.0°) rad=(0.0000, 0.1745, 0.0000)
+[INFO] [1796615549.065545225] [static_tf_broadcaster]: 四元数 (x=0.0000, y=0.0872, z=0.0000, w=0.9962)，已锁存到 /tf_static，等待 tf2_echo 查询
+--- ros2 topic echo --once /tf_static （锁存的静态边原文）---
+transforms:
+- header:
+    stamp:
+      sec: 1796615549
+      nanosec: 60937216
+    frame_id: base_link
+  child_frame_id: laser
+  transform:
+    translation:
+      x: 0.35
+      y: 0.0
+      z: 0.18
+    rotation:
+      x: 0.0
+      y: 0.08715574274765817
+      z: 0.0
+      w: 0.9961946980917455
+---
+--- ros2 run tf2_ros tf2_echo base_link laser （前 2 帧）---
+[INFO] [1796615553.801162067] [tf2_echo]: Waiting for transform base_link ->  laser: Invalid frame ID "base_link" passed to canTransform argument target_frame - frame does not exist
+At time 0.0
+- Translation: [0.350, 0.000, 0.180]
+- Rotation: in Quaternion (xyzw) [0.000, 0.087, 0.000, 0.996]
+- Rotation: in RPY (radian) [0.000, 0.175, 0.000]
+- Rotation: in RPY (degree) [0.000, 10.000, 0.000]
+- Matrix:
+  0.985  0.000  0.174  0.350
+  0.000  1.000  0.000  0.000
+ -0.174  0.000  0.985  0.180
+  0.000  0.000  0.000  1.000
+At time 0.0
+- Translation: [0.350, 0.000, 0.180]
+- Rotation: in Quaternion (xyzw) [0.000, 0.087, 0.000, 0.996]
+- Rotation: in RPY (radian) [0.000, 0.175, 0.000]
+- Rotation: in RPY (degree) [0.000, 10.000, 0.000]
+- Matrix:
+  0.985  0.000  0.174  0.350
+  0.000  1.000  0.000  0.000
+ -0.174  0.000  0.985  0.180
+  [PASS] translation = [0.350, 0.000, 0.180]
+  [PASS] quaternion ≈ [0.000, 0.087, 0.000, 0.996]
+  [PASS] RPY(degree) 俯仰 10°
+
+==============================================================
+ 第 3 题：监听器每 1 s 打印 base_link -> laser（复用第 1 题的节点）
+==============================================================
+[INFO] [1796615560.045514068] [tf_listener]: 每 1.0 s 查询一次：target(参考系)=base_link  <-  source(被查询系)=laser
+[INFO] [1796615561.046408532] [tf_listener]: [base_link <- laser] translation=(0.350, 0.000, 0.180)  rotation=(x=0.0000, y=0.0872, z=0.0000, w=0.9962)  rpy=(0.00°, 10.00°, 0.00°)
+[INFO] [1796615561.046770771] [tf_listener]:   T_base_link_laser =
+  [  0.985   0.000   0.174   0.350 ]
+  [  0.000   1.000   0.000   0.000 ]
+  [ -0.174   0.000   0.985   0.180 ]
+  [  0.000   0.000   0.000   1.000 ]
+[INFO] [1796615562.046234011] [tf_listener]: [base_link <- laser] translation=(0.350, 0.000, 0.180)  rotation=(x=0.0000, y=0.0872, z=0.0000, w=0.9962)  rpy=(0.00°, 10.00°, 0.00°)
+[INFO] [1796615562.046558199] [tf_listener]:   T_base_link_laser =
+  [  0.985   0.000   0.174   0.350 ]
+  [  0.000   1.000   0.000   0.000 ]
+  [ -0.174   0.000   0.985   0.180 ]
+  [  0.000   0.000   0.000   1.000 ]
+[INFO] [1796615563.046509363] [tf_listener]: [base_link <- laser] translation=(0.350, 0.000, 0.180)  rotation=(x=0.0000, y=0.0872, z=0.0000, w=0.9962)  rpy=(0.00°, 10.00°, 0.00°)
+[INFO] [1796615563.046975263] [tf_listener]:   T_base_link_laser =
+  [  0.985   0.000   0.174   0.350 ]
+  [  0.000   1.000   0.000   0.000 ]
+  [ -0.174   0.000   0.985   0.180 ]
+  [  0.000   0.000   0.000   1.000 ]
+[INFO] [1796615564.046313938] [tf_listener]: [base_link <- laser] translation=(0.350, 0.000, 0.180)  rotation=(x=0.0000, y=0.0872, z=0.0000, w=0.9962)  rpy=(0.00°, 10.00°, 0.00°)
+[INFO] [1796615564.046539654] [tf_listener]:   T_base_link_laser =
+  [  0.985   0.000   0.174   0.350 ]
+  [  0.000   1.000   0.000   0.000 ]
+  [ -0.174   0.000   0.985   0.180 ]
+  [  0.000   0.000   0.000   1.000 ]
+[INFO] [1796615565.046595052] [tf_listener]: [base_link <- laser] translation=(0.350, 0.000, 0.180)  rotation=(x=0.0000, y=0.0872, z=0.0000, w=0.9962)  rpy=(0.00°, 10.00°, 0.00°)
+[INFO] [1796615565.047007823] [tf_listener]:   T_base_link_laser =
+  [  0.985   0.000   0.174   0.350 ]
+  [  0.000   1.000   0.000   0.000 ]
+  [ -0.174   0.000   0.985   0.180 ]
+  [  0.000   0.000   0.000   1.000 ]
+[ros2run]: Received signal:  Terminated
+[INFO] [1796615565.587675759] [rclcpp]: signal_handler(signum=15)
+[INFO] [1796615565.591755623] [rclcpp]: signal_handler(signum=15)
+  [PASS] 监听器打印 translation
+  [PASS] 监听器打印 rotation + rpy
+  [PASS] 1 s 周期（日志里至少 4 次打印）
+
+==============================================================
+ 第 2 题：turtlesim + 动态广播 world -> turtle1
+==============================================================
+[INFO] [1796615566.598581016] [turtle_tf_broadcaster]: 订阅 /turtle1/pose，发布动态边 world -> turtle1
+--- 运动前的 /turtle1/pose ---
+A message was lost!!!
+	total count change:2
+	total count: 2---
+A message was lost!!!
+	total count change:1
+	total count: 3---
+x: 5.544444561004639
+y: 5.544444561004639
+theta: 0.0
+linear_velocity: 0.0
+angular_velocity: 0.0
+---
+--- 运动后的 /turtle1/pose ---
+x: 8.059615135192871
+y: 8.171412467956543
+theta: 1.440000057220459
+linear_velocity: 0.0
+angular_velocity: 0.0
+---
+--- tf2_echo world turtle1 每帧摘要（应看到 translation 与 yaw 都在变）---
+frame  1  translation=[5.544, 5.544, 0.000]  yaw=0.000°
+frame  2  translation=[5.544, 5.544, 0.000]  yaw=0.000°
+frame  3  translation=[6.696, 5.544, 0.000]  yaw=0.000°
+frame  4  translation=[7.714, 5.544, 0.000]  yaw=0.000°
+frame  5  translation=[7.714, 5.544, 0.000]  yaw=0.000°
+frame  6  translation=[7.714, 5.544, 0.000]  yaw=66.005°
+frame  7  translation=[7.714, 5.544, 0.000]  yaw=82.506°
+frame  8  translation=[7.837, 6.477, 0.000]  yaw=82.506°
+frame  9  translation=[7.992, 7.657, 0.000]  yaw=82.506°
+frame 10  translation=[8.060, 8.171, 0.000]  yaw=82.506°
+frame 11  translation=[8.060, 8.171, 0.000]  yaw=82.506°
+  [PASS] 动态边存在且能查 world -> turtle1
+  [PASS] 平移随运动变化（不同位置数）（6 >= 3）
+  [PASS] 朝向随运动变化（yaw 出现非 0 值）
+  [PASS] 朝向随运动变化（不同 yaw 数）（3 >= 2）
+--- view_frames 生成的 TF 树（frames.gv）---
+digraph G {
+"world" -> "turtle1"[label=" Broadcaster: default_authority\nAverage rate: 62.763\nBuffer length: 3.681\nMost recent transform: 1796615592.033228\nOldest transform: 1796615588.352712\n"];
+"base_link" -> "laser"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1796615592.0482132"[ shape=plaintext ] ;
+}->"base_link";
+}  [PASS] TF 树里同时有 world->turtle1 和 base_link->laser
+
+==============================================================
+ 结果：PASS=11  FAIL=0
+ 日志目录：/home/thrinse/公共/感知组作业/tf_task_ws/docs/logs
+==============================================================

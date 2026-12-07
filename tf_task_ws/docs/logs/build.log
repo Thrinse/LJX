@@ -1,0 +1,54 @@
+Starting >>> tf_homework
+--- output: tf_homework
+-- The C compiler identification is GNU 15.2.0
+-- The CXX compiler identification is GNU 15.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.8.8 (/opt/ros/lyrical/share/ament_cmake/cmake)
+-- Found rclcpp: 32.0.3 (/opt/ros/lyrical/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 5.2.1 (/opt/ros/lyrical/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 5.2.1 (/opt/ros/lyrical/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 7.10.2 (/opt/ros/lyrical/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 9.4.10 (/opt/ros/lyrical/share/rmw_fastrtps_cpp/cmake)
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found tf2: 0.45.10 (/opt/ros/lyrical/share/tf2/cmake)
+-- Found tf2_ros: 0.45.10 (/opt/ros/lyrical/share/tf2_ros/cmake)
+-- Found turtlesim: 1.10.9 (/opt/ros/lyrical/share/turtlesim/cmake)
+-- tf_homework: 使用 turtlesim_msgs 提供的 Pose 消息
+-- Configuring done (1.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/thrinse/公共/感知组作业/tf_task_ws/build/tf_homework
+[ 50%] Building CXX object CMakeFiles/static_tf_broadcaster.dir/src/static_tf_broadcaster.cpp.o
+[ 50%] Building CXX object CMakeFiles/turtle_tf_broadcaster.dir/src/turtle_tf_broadcaster.cpp.o
+[ 50%] Building CXX object CMakeFiles/tf_listener.dir/src/tf_listener.cpp.o
+[ 66%] Linking CXX executable tf_listener
+[ 66%] Built target tf_listener
+[ 83%] Linking CXX executable static_tf_broadcaster
+[ 83%] Built target static_tf_broadcaster
+[100%] Linking CXX executable turtle_tf_broadcaster
+[100%] Built target turtle_tf_broadcaster
+-- Install configuration: ""
+-- Set non-toolchain portion of runtime path of "/home/thrinse/公共/感知组作业/tf_task_ws/install/tf_homework/lib/tf_homework/static_tf_broadcaster" to ""
+-- Set non-toolchain portion of runtime path of "/home/thrinse/公共/感知组作业/tf_task_ws/install/tf_homework/lib/tf_homework/turtle_tf_broadcaster" to ""
+-- Set non-toolchain portion of runtime path of "/home/thrinse/公共/感知组作业/tf_task_ws/install/tf_homework/lib/tf_homework/tf_listener" to ""
+---
+Finished <<< tf_homework [20.8s]
+
+Summary: 1 package finished [20.9s]
+
+构建完成。接下来：
+  source /home/thrinse/公共/感知组作业/tf_task_ws/install/setup.bash
+  ./run.sh static            # 第 1 题：静态广播 + tf2_echo
+  ./run.sh turtle            # 第 2 题：turtlesim + 动态广播
+  ./run.sh listener          # 第 3 题：监听器
+  ./run.sh verify            # 自动跑一遍三题并核对数值
